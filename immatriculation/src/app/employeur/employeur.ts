@@ -32,7 +32,9 @@ export class EmployeurComponent implements OnInit {
   @ViewChild('stepper') stepper!: MatStepper;
 
   employeurForm!: FormGroup;
-  apiUrl = 'http://localhost:8083/api/employeurs';
+  
+  apiUrl = 'http://172.16.0.205:8083/api/employeurs';
+  //apiUrl = 'http://localhost:8083/api/employeurs';
 
    // Déclaration des sous-groupes
   etape1Form!: FormGroup;
