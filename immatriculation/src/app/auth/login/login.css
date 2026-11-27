@@ -1,0 +1,292 @@
+/* =========================================
+   CONTENEUR PRINCIPAL
+   ========================================= */
+.login-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f4f6f8 0%, #e0e0e0 100%);
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.login-container {
+  display: flex;
+  width: 100%;
+  max-width: 900px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  /* Animation d'apparition */
+  animation: slideUp 0.6s ease-out forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+@keyframes slideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   CÔTÉ GAUCHE : BRANDING INSS
+   ========================================= */
+.login-branding {
+  flex: 1;
+  background: linear-gradient(135deg, #800000 0%, #5a0000 100%); /* Rouge INSS */
+  color: white;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Motif décoratif en arrière-plan */
+.login-branding::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 60%);
+  transform: rotate(45deg);
+}
+
+.branding-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-top: 50px;
+}
+
+.logo-circle {
+  width: 80px;
+  height: 80px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 20px auto;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.logo-circle mat-icon {
+  font-size: 40px;
+  width: 40px;
+  height: 40px;
+  color: white;
+}
+
+.login-branding h1 {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin: 0 0 10px 0;
+}
+
+.login-branding p {
+  font-size: 16px;
+  opacity: 0.8;
+}
+
+.branding-footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+/* =========================================
+   CÔTÉ DROIT : FORMULAIRE
+   ========================================= */
+.login-form-section {
+  flex: 1;
+  padding: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+mat-card-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 30px;
+  padding: 0;
+}
+
+.header-icon {
+  width: 50px;
+  height: 50px;
+  background: rgba(128, 0, 0, 0.1);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.header-icon mat-icon {
+  color: #800000;
+  font-size: 28px;
+  width: 28px;
+  height: 28px;
+}
+
+mat-card-title {
+  font-size: 24px !important;
+  font-weight: 600 !important;
+  color: #333;
+  margin-bottom: 5px !important;
+}
+
+mat-card-subtitle {
+  color: #777;
+  font-size: 14px;
+}
+
+/* =========================================
+   CHAMPS DE FORMULAIRE
+   ========================================= */
+.full-width {
+  width: 100%;
+}
+
+.custom-field {
+  margin-bottom: 10px;
+}
+
+/* Icônes dans les champs */
+mat-icon[matPrefix] {
+  color: #888;
+  margin-right: 10px;
+}
+
+/* Animation au focus */
+::ng-deep .custom-field.mat-focused .mat-mdc-form-field-flex {
+  background-color: #fafafa;
+  border-radius: 8px;
+}
+
+::ng-deep .custom-field .mdc-notched-outline__leading,
+::ng-deep .custom-field .mdc-notched-outline__notch,
+::ng-deep .custom-field .mdc-notched-outline__trailing {
+  border-color: #ccc !important;
+}
+
+::ng-deep .custom-field.mat-focused .mdc-notched-outline__leading,
+::ng-deep .custom-field.mat-focused .mdc-notched-outline__notch,
+::ng-deep .custom-field.mat-focused .mdc-notched-outline__trailing {
+  border-color: #800000 !important;
+  border-width: 2px !important;
+}
+
+::ng-deep .custom-field.mat-focused .mat-mdc-floating-label {
+  color: #800000 !important;
+}
+
+::ng-deep .custom-field.mat-focused mat-icon[matPrefix] {
+  color: #800000;
+}
+
+/* =========================================
+   MESSAGE D'ERREUR
+   ========================================= */
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #ffebee;
+  color: #d32f2f;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  animation: shake 0.4s ease-in-out;
+}
+
+.error-message mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+}
+
+/* =========================================
+   BOUTON DE CONNEXION
+   ========================================= */
+.submit-btn {
+  height: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  background-color: #800000 !important; /* Rouge INSS */
+  color: white !important;
+  margin-top: 10px;
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.submit-btn:not([disabled]):hover {
+  background-color: #a00000 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(128, 0, 0, 0.3);
+}
+
+.submit-btn[disabled] {
+  background-color: #ccc !important;
+  color: #888 !important;
+}
+
+/* Animation de rotation pour l'icône de chargement */
+.spin {
+  animation: rotate 1s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* =========================================
+   RESPONSIVE (MOBILE)
+   ========================================= */
+@media (max-width: 768px) {
+  .login-branding {
+    display: none; /* Cache la partie gauche sur mobile */
+  }
+  
+  .login-container {
+    max-width: 400px;
+  }
+  
+  .login-form-section {
+    padding: 30px 20px;
+  }
+}

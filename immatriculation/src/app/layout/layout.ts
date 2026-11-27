@@ -1,10 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router'; // <-- AJOUTER
 import { MatToolbarModule } from '@angular/material/toolbar'; // <-- AJOUTER
 import { MatIconModule } from '@angular/material/icon'; // <-- AJOUTER
 import { MatButtonModule } from '@angular/material/button'; // <-- AJOUTER
-
+import { AuthService } from '../core/services/auth.service';
 @Component({
   selector: 'app-layout',
   standalone: true,
@@ -20,4 +20,9 @@ import { MatButtonModule } from '@angular/material/button'; // <-- AJOUTER
 })
 export class LayoutComponent {
   // ...
+
+public authService: AuthService = inject(AuthService);    // ✅
+logout() {
+  this.authService.logout();
+}
 }

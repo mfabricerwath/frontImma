@@ -1,38 +1,47 @@
-<mat-toolbar color="primary" class="main-toolbar">
-  <!-- Lien vers le Dashboard depuis le logo -->
-  <span class="logo" routerLink="/" style="cursor: pointer;">INSS - PRESTATION</span>
+<mat-toolbar class="main-toolbar">
+  <!-- Logo / Titre -->
+  <span class="logo">INSS - Immatriculation</span>
   
+  <!-- Espace flexible -->
   <span class="spacer"></span>
 
-  <!-- Lien vers le Dashboard ajouté dans le menu -->
-  <button mat-button routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}">
-    <mat-icon>dashboard</mat-icon> Accueil
-  </button>
+  <!-- Navigation (visible uniquement si connecté) -->
+  @if (authService.isAuthenticated()) {
+    
+    <!-- 1. Dashboard -->
+    <button mat-button routerLink="/dashboard" routerLinkActive="active-link">
+      <mat-icon>dashboard</mat-icon> Dashboard
+    </button>
 
-  <!-- Boutons de navigation -->
-  <button mat-button routerLink="/employeur" routerLinkActive="active-link">
-    <mat-icon>business</mat-icon> Employeurs
-  </button>
-  
-  <button mat-button routerLink="/travailleur" routerLinkActive="active-link">
-    <mat-icon>people</mat-icon> Travailleurs
-  </button>
+    <!-- 2. Travailleurs -->
+    <button mat-button routerLink="/travailleur" routerLinkActive="active-link">
+      <mat-icon>badge</mat-icon> Travailleurs
+    </button>
 
-  <div class="vertical-divider"></div>
+    <!-- 3. Employeurs -->
+    <button mat-button routerLink="/employeur" routerLinkActive="active-link">
+      <mat-icon>business</mat-icon> Employeurs
+    </button>
+    
+    <!-- Profil Utilisateur (Avatar + Nom) -->
+    <button mat-button class="profile-btn">
+      <!-- Avatar (si vous avez une image, sinon une icône par défaut) -->
+      <img src="assets/default-avatar.png" alt="Avatar" class="avatar" onerror="this.style.display='none'">
+      
+      <!-- Nom de l'utilisateur (extrait du token JWT) -->
+      @if (authService.currentUser()?.email) {
+        <span class="user-name">{{ authService.currentUser()?.email }}</span>
+      }
+    </button>
 
-  <!-- Icônes de droite -->
-  <button mat-icon-button><mat-icon>search</mat-icon></button>
-  <button mat-icon-button><mat-icon>fullscreen</mat-icon></button>
-
-  <!-- Profil -->
-  <button mat-button class="profile-btn">
-    <img src="https://i.pravatar.cc/150?img=11" class="avatar">
-    <span class="user-name">Hari Krishna</span>
-    <mat-icon>arrow_drop_down</mat-icon>
-  </button>
+    <!-- Bouton de déconnexion -->
+    <button mat-icon-button (click)="logout()" title="Se déconnecter">
+      <mat-icon>logout</mat-icon>
+    </button>
+  }
 </mat-toolbar>
 
-<!-- Le contenu des pages (Employeur ou Travailleur) s'affichera ici -->
-<div class="main-content">
+<!-- Contenu de la page -->
+<main class="main-content">
   <router-outlet></router-outlet>
-</div>
+</main>

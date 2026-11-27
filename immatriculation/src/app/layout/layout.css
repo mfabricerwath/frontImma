@@ -80,3 +80,9 @@
   background-color: #f4f6f8;
   min-height: calc(100vh - 64px); 
 }
+
+/* Aligner les icônes avec le texte dans les boutons de la barre */
+.main-toolbar button mat-icon {
+  margin-right: 5px;
+  vertical-align: middle;
+}

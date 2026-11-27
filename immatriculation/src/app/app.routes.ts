@@ -1,27 +1,28 @@
 import { Routes } from '@angular/router';
-import {DashboardComponent as Dashboard} from './dashboard/dashboard';
-import { EmployeurComponent } from './employeur/employeur';
-import { LayoutComponent } from './layout/layout';
+import { LoginComponent } from './auth/login/login';
+import { LayoutComponent } from './layout/layout'; // 👈 IMPORT DU LAYOUT
 import { TravailleurComponent } from './travailleur/travailleur';
+import { EmployeurComponent } from './employeur/employeur';
+import { DashboardComponent } from './dashboard/dashboard';
+import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
+  // 1. Route publique (pas de barre de navigation)
+  { path: 'login', component: LoginComponent },
   
-  // 1. La page d'accueil (Plein écran, sans menu)
-  { 
-    path: '', 
-    component: Dashboard
-  },
-
-  // 2. Les pages avec le menu (Routage imbriqué)
+  // 2. Routes protégées (AVEC barre de navigation via LayoutComponent)
   {
     path: '',
-    component: LayoutComponent, // <-- Le conteneur avec la barre rouge
+    component: LayoutComponent, // 👈 Le parent qui contient la barre
+    canActivate: [authGuard],   // 👈 Protège TOUTES les routes enfants d'un coup
     children: [
+      { path: 'dashboard', component: DashboardComponent },
+      { path: 'travailleur', component: TravailleurComponent },
       { path: 'employeur', component: EmployeurComponent },
-      { path: 'travailleur', component: TravailleurComponent }
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' } // Redirection si on tape juste '/'
     ]
   },
-
-  // 3. Redirection
-  { path: '**', redirectTo: '' }
+  
+  // 3. Redirection par défaut (si l'URL ne correspond à rien)
+  { path: '**', redirectTo: '/login' }
 ];

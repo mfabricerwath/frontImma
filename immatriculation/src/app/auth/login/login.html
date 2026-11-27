@@ -1,0 +1,76 @@
+<div class="login-wrapper">
+  <div class="login-container">
+    
+    <!-- Côté Gauche : Branding INSS (caché sur mobile) -->
+    <div class="login-branding">
+      <div class="branding-content">
+        <div class="logo-circle">
+          <mat-icon>account_balance</mat-icon>
+        </div>
+        <h1>INSS</h1>
+        <p>Système d'Immatriculation</p>
+      </div>
+      <div class="branding-footer">
+        <p>&copy; 2026 INSS. Tous droits réservés.</p>
+      </div>
+    </div>
+
+    <!-- Côté Droit : Formulaire -->
+    <div class="login-form-section">
+      <mat-card class="login-card">
+        
+        <mat-card-header>
+          <div class="header-icon">
+            <mat-icon>lock_open</mat-icon>
+          </div>
+          <mat-card-title>Bienvenue</mat-card-title>
+          <mat-card-subtitle>Veuillez vous connecter pour continuer</mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content>
+          <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            
+            <!-- Champ Email -->
+            <mat-form-field appearance="outline" class="full-width custom-field">
+              <mat-label>Adresse Email</mat-label>
+              <mat-icon matPrefix>email</mat-icon>
+              <input matInput type="email" formControlName="email" placeholder="exemple@inss.bi">
+            </mat-form-field>
+
+            <!-- Champ Mot de passe -->
+            <mat-form-field appearance="outline" class="full-width custom-field">
+              <mat-label>Mot de passe</mat-label>
+              <mat-icon matPrefix>vpn_key</mat-icon>
+              <input matInput [type]="showPassword ? 'text' : 'password'" formControlName="password">
+              
+              <!-- Bouton pour afficher/masquer le mot de passe -->
+              <button type="button" mat-icon-button matSuffix (click)="togglePasswordVisibility()">
+                <mat-icon>{{ showPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+              </button>
+            </mat-form-field>
+
+            <!-- Message d'erreur avec animation -->
+            @if (errorMessage) {
+              <div class="error-message">
+                <mat-icon>error_outline</mat-icon>
+                {{ errorMessage }}
+              </div>
+            }
+
+            <!-- Bouton de connexion -->
+            <button mat-raised-button type="submit" 
+                    class="submit-btn full-width" 
+                    [disabled]="isLoading || loginForm.invalid">
+              <span *ngIf="!isLoading">Se connecter <mat-icon>arrow_forward</mat-icon></span>
+              <span *ngIf="isLoading" class="loading-text">
+                <mat-icon class="spin">sync</mat-icon> Connexion...
+              </span>
+            </button>
+
+          </form>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+  </div>
+</div>
