@@ -8,6 +8,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
+import { environment } from '../../environments/environment';
 
 @Component({
   selector: 'app-employeur',
@@ -33,8 +34,8 @@ export class EmployeurComponent implements OnInit {
 
   employeurForm!: FormGroup;
   
-  apiUrl = 'http://172.16.0.205:8083/api/employeurs';
-  //apiUrl = 'http://localhost:8083/api/employeurs';
+  //apiUrl = 'http://172.16.0.205:8083/api/employeurs';
+  apiUrl = environment.immatriculationApiUrl+'/api/employeurs';
 
    // Déclaration des sous-groupes
   etape1Form!: FormGroup;

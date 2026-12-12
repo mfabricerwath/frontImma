@@ -1,40 +1,80 @@
 <div class="login-wrapper">
   <div class="login-container">
-    
-    <!-- Côté Gauche : Branding INSS (caché sur mobile) -->
-    <div class="login-branding">
-      <div class="branding-content">
-        <div class="logo-circle">
-          <mat-icon>account_balance</mat-icon>
-        </div>
-        <h1>INSS</h1>
-        <p>Système d'Immatriculation</p>
-      </div>
-      <div class="branding-footer">
-        <p>&copy; 2026 INSS. Tous droits réservés.</p>
-      </div>
-    </div>
 
-    <!-- Côté Droit : Formulaire -->
+    <!-- =========================================
+         Côté Gauche : Branding INSS
+         ========================================= -->
+   <div class="login-branding">
+  <div class="branding-content">
+   <img src="images/logo_inss.png" alt="INSS" class="brand-logo">
+   
+    <p>Système d'Immatriculation</p>
+  </div>
+
+  <div class="branding-footer">
+    <p>&copy; 2026 INSS. Tous droits réservés.</p>
+  </div>
+</div>
+
+    <!-- =========================================
+         Côté Droit : Formulaire
+         ========================================= -->
     <div class="login-form-section">
       <mat-card class="login-card">
-        
+
         <mat-card-header>
           <div class="header-icon">
-            <mat-icon>lock_open</mat-icon>
+            <mat-icon>{{ isRegisterMode ? 'person_add' : 'lock_open' }}</mat-icon>
           </div>
-          <mat-card-title>Bienvenue</mat-card-title>
-          <mat-card-subtitle>Veuillez vous connecter pour continuer</mat-card-subtitle>
+          <mat-card-title>
+            {{ isRegisterMode ? 'Créer un compte' : 'Bienvenue' }}
+          </mat-card-title>
+          <mat-card-subtitle>
+            {{ isRegisterMode
+                ? 'Remplissez le formulaire pour vous inscrire'
+                : 'Veuillez vous connecter pour continuer' }}
+          </mat-card-subtitle>
         </mat-card-header>
 
         <mat-card-content>
-          <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
-            
+          <!-- =========================================
+               FORMULAIRE UNIQUE (connexion + inscription)
+               ========================================= -->
+          <form [formGroup]="authForm" (ngSubmit)="onSubmit()">
+
+            <!-- Champ Nom (mode inscription uniquement) -->
+            @if (isRegisterMode) {
+              <mat-form-field appearance="outline" class="full-width custom-field">
+                <mat-label>Nom complet</mat-label>
+                <mat-icon matPrefix>person</mat-icon>
+                <input matInput type="text" formControlName="name" placeholder="Votre nom complet">
+                @if (authForm.get('name')?.hasError('required') && authForm.get('name')?.touched) {
+                  <mat-error>Le nom est requis</mat-error>
+                }
+              </mat-form-field>
+
+              <!-- Champ Numéro de contact (mode inscription uniquement) -->
+              <mat-form-field appearance="outline" class="full-width custom-field">
+                <mat-label>Numéro de contact</mat-label>
+                <mat-icon matPrefix>phone</mat-icon>
+                <input matInput type="tel" formControlName="contactNumber" placeholder="+257 XX XX XX XX">
+                @if (authForm.get('contactNumber')?.hasError('required') && authForm.get('contactNumber')?.touched) {
+                  <mat-error>Le numéro de contact est requis</mat-error>
+                }
+              </mat-form-field>
+            }
+
             <!-- Champ Email -->
             <mat-form-field appearance="outline" class="full-width custom-field">
               <mat-label>Adresse Email</mat-label>
               <mat-icon matPrefix>email</mat-icon>
-              <input matInput type="email" formControlName="email" placeholder="exemple@inss.bi">
+              <input matInput type="email" formControlName="email" placeholder="exemple@inss.gov.bi">
+              @if (authForm.get('email')?.hasError('required') && authForm.get('email')?.touched) {
+                <mat-error>L'email est requis</mat-error>
+              }
+              @if (authForm.get('email')?.hasError('email') && authForm.get('email')?.touched) {
+                <mat-error>Format d'email invalide</mat-error>
+              }
             </mat-form-field>
 
             <!-- Champ Mot de passe -->
@@ -42,14 +82,38 @@
               <mat-label>Mot de passe</mat-label>
               <mat-icon matPrefix>vpn_key</mat-icon>
               <input matInput [type]="showPassword ? 'text' : 'password'" formControlName="password">
-              
-              <!-- Bouton pour afficher/masquer le mot de passe -->
               <button type="button" mat-icon-button matSuffix (click)="togglePasswordVisibility()">
                 <mat-icon>{{ showPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
               </button>
+              @if (authForm.get('password')?.hasError('required') && authForm.get('password')?.touched) {
+                <mat-error>Le mot de passe est requis</mat-error>
+              }
+              @if (authForm.get('password')?.hasError('minlength') && authForm.get('password')?.touched) {
+                <mat-error>Minimum 6 caractères</mat-error>
+              }
             </mat-form-field>
 
-            <!-- Message d'erreur avec animation -->
+            <!-- Champ Confirmer le mot de passe (mode inscription uniquement) -->
+            @if (isRegisterMode) {
+              <mat-form-field appearance="outline" class="full-width custom-field">
+                <mat-label>Confirmer le mot de passe</mat-label>
+                <mat-icon matPrefix>lock</mat-icon>
+                <input matInput
+                       [type]="showConfirmPassword ? 'text' : 'password'"
+                       formControlName="confirmPassword">
+                <button type="button" mat-icon-button matSuffix (click)="toggleConfirmPasswordVisibility()">
+                  <mat-icon>{{ showConfirmPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+                </button>
+                @if (authForm.get('confirmPassword')?.hasError('required') && authForm.get('confirmPassword')?.touched) {
+                  <mat-error>La confirmation est requise</mat-error>
+                }
+                @if (passwordsMismatch) {
+                  <mat-error>Les mots de passe ne correspondent pas</mat-error>
+                }
+              </mat-form-field>
+            }
+
+            <!-- Message d'erreur -->
             @if (errorMessage) {
               <div class="error-message">
                 <mat-icon>error_outline</mat-icon>
@@ -57,17 +121,51 @@
               </div>
             }
 
-            <!-- Bouton de connexion -->
-            <button mat-raised-button type="submit" 
-                    class="submit-btn full-width" 
-                    [disabled]="isLoading || loginForm.invalid">
-              <span *ngIf="!isLoading">Se connecter <mat-icon>arrow_forward</mat-icon></span>
-              <span *ngIf="isLoading" class="loading-text">
-                <mat-icon class="spin">sync</mat-icon> Connexion...
-              </span>
+            <!-- Message de succès -->
+            @if (successMessage) {
+              <div class="success-message">
+                <mat-icon>check_circle</mat-icon>
+                {{ successMessage }}
+              </div>
+            }
+
+            <!-- Bouton principal -->
+            <button mat-raised-button type="submit"
+                    class="submit-btn full-width"
+                    [disabled]="isLoading || authForm.invalid">
+              @if (!isLoading) {
+                <span>
+                  {{ isRegisterMode ? "S'inscrire" : 'Se connecter' }}
+                  <mat-icon>arrow_forward</mat-icon>
+                </span>
+              }
+              @if (isLoading) {
+                <span class="loading-text">
+                  <mat-icon class="spin">sync</mat-icon>
+                  {{ isRegisterMode ? 'Inscription...' : 'Connexion...' }}
+                </span>
+              }
             </button>
 
+            <!-- Lien de bascule connexion / inscription -->
+            <div class="toggle-mode">
+              @if (!isRegisterMode) {
+                <p>
+                  Pas encore de compte ?
+                  <a href="javascript:void(0)" (click)="toggleMode()">S'inscrire</a>
+                </p>
+              } @else {
+                <p>
+                  Déjà un compte ?
+                  <a href="javascript:void(0)" (click)="toggleMode()">Se connecter</a>
+                </p>
+              }
+            </div>
+
           </form>
+          <!-- =========================================
+               FIN DU FORMULAIRE
+               ========================================= -->
         </mat-card-content>
       </mat-card>
     </div>

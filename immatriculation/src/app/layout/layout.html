@@ -1,47 +1,52 @@
 <mat-toolbar class="main-toolbar">
-  <!-- Logo / Titre -->
-  <span class="logo">INSS - Immatriculation</span>
-  
+  <!-- Logo + Titre -->
+ <a routerLink="/dashboard" class="brand">
+    <img src="images/logo_inss.png" alt="INSS" class="brand-logo">
+  <span class="logo-text">Immatriculation</span>
+</a>
+
   <!-- Espace flexible -->
   <span class="spacer"></span>
 
   <!-- Navigation (visible uniquement si connecté) -->
   @if (authService.isAuthenticated()) {
-    
+
     <!-- 1. Dashboard -->
     <button mat-button routerLink="/dashboard" routerLinkActive="active-link">
       <mat-icon>dashboard</mat-icon> Dashboard
     </button>
 
-    <!-- 2. Travailleurs -->
-    <button mat-button routerLink="/travailleur" routerLinkActive="active-link">
-      <mat-icon>badge</mat-icon> Travailleurs
-    </button>
-
-    <!-- 3. Employeurs -->
+    <!-- 2. Employeurs -->
     <button mat-button routerLink="/employeur" routerLinkActive="active-link">
       <mat-icon>business</mat-icon> Employeurs
     </button>
-    
-    <!-- Profil Utilisateur (Avatar + Nom) -->
+
+    <!-- 3. Travailleurs -->
+    <button mat-button routerLink="/travailleur" routerLinkActive="active-link">
+      <mat-icon>badge</mat-icon> Travailleurs
+    </button>
+     @if (authService.isAdmin()) {
+      <button mat-button routerLink="users" routerLinkActive="active-link">
+        <mat-icon>manage_accounts</mat-icon> Utilisateurs
+      </button>
+    }
+    <!-- Profil utilisateur -->
     <button mat-button class="profile-btn">
-      <!-- Avatar (si vous avez une image, sinon une icône par défaut) -->
-      <img src="assets/default-avatar.png" alt="Avatar" class="avatar" onerror="this.style.display='none'">
-      
-      <!-- Nom de l'utilisateur (extrait du token JWT) -->
+      <mat-icon>account_circle</mat-icon>
       @if (authService.currentUser()?.email) {
         <span class="user-name">{{ authService.currentUser()?.email }}</span>
+      } @else if (authService.currentUser()?.name) {
+        <span class="user-name">{{ authService.currentUser()?.name }}</span>
       }
     </button>
 
-    <!-- Bouton de déconnexion -->
+    <!-- Déconnexion -->
     <button mat-icon-button (click)="logout()" title="Se déconnecter">
       <mat-icon>logout</mat-icon>
     </button>
   }
 </mat-toolbar>
 
-<!-- Contenu de la page -->
 <main class="main-content">
   <router-outlet></router-outlet>
 </main>

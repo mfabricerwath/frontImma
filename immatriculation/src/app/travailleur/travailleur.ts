@@ -11,6 +11,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatRadioModule } from '@angular/material/radio';
+import { environment } from '../../environments/environment';
 
 // Service Employeur
 import { EmployeurService } from '../services/employeur.service';
@@ -38,8 +39,9 @@ export class TravailleurComponent implements OnInit {
   private employeurService = inject(EmployeurService);
 
   // ⚠️ N'oubliez pas de mettre l'IP réseau si vous testez depuis un autre appareil
-  apiUrl = 'http://172.16.0.205:8083/api/travailleurs';
-  //apiUrl = 'http://localhost:8083/api/travailleurs';
+  //apiUrl = 'http://172.16.0.205:8083/api/travailleurs';
+
+  apiUrl = environment.immatriculationApiUrl+'/api/travailleurs';
 
   // ==========================================
   // SIGNAUX

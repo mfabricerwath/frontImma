@@ -1,0 +1,44 @@
+.users-container {
+  padding: 20px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.header {
+  margin-bottom: 20px;
+}
+
+.header h2 {
+  margin: 0;
+  color: #1f2937;
+  font-weight: 600;
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* Style pour les rôles */
+.badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: #e5e7eb;
+  color: #374151;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.badge.admin {
+  background: rgba(128, 0, 0, 0.1);
+  color: #800000;
+}
+
+/* Style pour le statut */
+.status {
+  font-weight: 500;
+}
+.status.active {
+  color: #15803d; /* Vert */
+}
