@@ -1,44 +1,149 @@
 .users-container {
-  padding: 20px;
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  padding: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: 'Roboto', sans-serif;
+  background-color: #f4f7f6; /* Couleur de fond douce */
+  min-height: 100vh;
 }
 
-.header {
-  margin-bottom: 20px;
+.header-section {
+  margin-bottom: 24px;
 }
 
-.header h2 {
-  margin: 0;
+.header-section h1 {
+  font-size: 24px;
+  font-weight: 600;
   color: #1f2937;
-  font-weight: 600;
+  margin: 0 0 8px 0;
 }
 
-.full-width {
-  width: 100%;
+.header-section .subtitle {
+  color: #6b7280;
+  font-size: 14px;
+  margin: 0;
 }
 
-/* Style pour les rôles */
-.badge {
-  padding: 4px 10px;
+/* Carte qui entoure la table */
+.table-card {
   border-radius: 12px;
-  background: #e5e7eb;
-  color: #374151;
-  font-size: 0.85rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
+  overflow: hidden; /* Pour les coins arrondis */
+  background: white;
+}
+
+.modern-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* =========================================
+   EN-TÊTES DE TABLE (Avec le thème Bordeaux)
+   ========================================= */
+::ng-deep .modern-table th.mat-header-cell {
+  background-color: #8b1c13 !important; 
+  color: #ffffff !important;
   font-weight: 600;
+  font-size: 13px;
   text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 16px 24px;
+  border-bottom: none !important;
 }
 
-.badge.admin {
-  background: rgba(128, 0, 0, 0.1);
-  color: #800000;
+/* Arrondir les coins supérieurs de l'en-tête */
+::ng-deep .modern-table th.mat-header-cell:first-child {
+  border-top-left-radius: 12px;
+}
+::ng-deep .modern-table th.mat-header-cell:last-child {
+  border-top-right-radius: 12px;
 }
 
-/* Style pour le statut */
-.status {
+/* Cellules de la table */
+.modern-table td.mat-cell {
+  padding: 16px 24px;
+  color: #374151;
+  font-size: 14px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+/* Effet de survol sur les lignes */
+.hover-row:hover {
+  background-color: #f9fafb;
+  transition: background-color 0.2s ease;
+}
+
+.user-name {
   font-weight: 500;
+  color: #111827;
 }
-.status.active {
-  color: #15803d; /* Vert */
+
+.text-muted {
+  color: #9ca3af !important;
+}
+
+/* Badges de Rôle */
+.badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+  display: inline-block;
+}
+
+.badge-admin {
+  background-color: #fee2e2;
+  color: #dc2626;
+  border: 1px solid #fca5a5;
+}
+
+.badge-user {
+  background-color: #e0e7ff;
+  color: #4f46e5;
+  border: 1px solid #c7d2fe;
+}
+
+/* Indicateur de Statut avec la petite pastille */
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #dc2626; /* Rouge par défaut */
+}
+
+.status-indicator.active {
+  color: #059669; /* Vert si actif */
+}
+
+.status-indicator .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #dc2626; /* Rouge par défaut */
+}
+
+.status-indicator.active .dot {
+  background-color: #059669; /* Vert si actif */
+}
+
+/* État vide (si pas d'utilisateurs) */
+.empty-state {
+  padding: 48px;
+  text-align: center;
+  color: #9ca3af;
+}
+
+.empty-state mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 16px;
+}
+
+/* Alignement des boutons d'action */
+.modern-table td.mat-cell button {
+  margin-right: 8px;
 }

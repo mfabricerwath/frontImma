@@ -9,6 +9,7 @@
   background: #f4f6f8;
   padding: 20px;
   box-sizing: border-box;
+  font-family: 'Roboto', sans-serif;
 }
 
 .login-container {
@@ -71,7 +72,7 @@
   z-index: 1;
 }
 
-/* Le logo */
+/* 👇 LE LOGO AVEC FOND NOIR TRANSPARENT 👇 */
 .brand-logo {
   max-width: 200px;
   max-height: 120px;
@@ -79,11 +80,16 @@
   height: auto;
   object-fit: contain;
   margin-bottom: 30px;
-  background: #774b4b;
+  
+  /* Le fond noir transparent (le dernier chiffre "0.3" gère la transparence de 0 à 1) */
+  background: rgba(0, 0, 0, 0.3); 
   padding: 12px 18px;
-  border-radius: 12px;
+  border-radius: 16px; /* J'ai réduit l'arrondi pour que ça ressemble plus à une "carte" élégante */
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  /* -------------------------------------------------- */
 }
+
+/* Si vous voulez que le logo soit vraiment rond comme avant, remettez border-radius: 100px; */
 
 .branding-content h1 {
   font-size: 2.4rem;

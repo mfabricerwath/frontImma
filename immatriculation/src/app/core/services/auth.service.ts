@@ -9,7 +9,7 @@ export interface AuthUser {
   name?: string;
   email?: string;
   contactNumber?: string;
-  role?: string; // ✅ AJOUT : pour stocker le rôle (ex: 'ADMIN', 'ROLE_ADMIN', 'USER')
+  role?: string;
 }
 
 export interface LoginPayload {
@@ -24,9 +24,15 @@ export interface RegisterPayload {
   password: string;
 }
 
+// 👇 1. L'interface correspond maintenant exactement à la réponse plate de Spring Boot
 export interface AuthResponse {
+  id?: string | number;
+  email?: string;
+  name?: string;
+  contactNumber?: string;
+  role?: string;
+  status?: string;
   token: string;
-  user?: AuthUser;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -34,11 +40,8 @@ export class AuthService {
   private http = inject(HttpClient);
   private router = inject(Router);
 
-  //private readonly loginUrl = `http://172.16.0.205:8084/user/login`;
-  //private readonly registerUrl = `http://172.16.0.205:8084/user/signup`;
-
-  private readonly loginUrl = environment.authApiUrl+`/user/login`;
-  private readonly registerUrl = environment.authApiUrl+`/user/signup`;
+  private readonly loginUrl = environment.authApiUrl + `/user/login`;
+  private readonly registerUrl = environment.authApiUrl + `/user/signup`;
   private readonly TOKEN_KEY = 'inss_auth_token';
   private readonly USER_KEY = 'inss_auth_user';
 
@@ -50,7 +53,6 @@ export class AuthService {
 
   readonly isLoggedIn = computed(() => !!this._token());
 
-  // ✅ AJOUT : un computed pratique pour vérifier si l'utilisateur est admin dans le HTML
   readonly isAdmin = computed(() => {
     const role = this._currentUser()?.role;
     return role === 'ADMIN' || role === 'ROLE_ADMIN' || role === 'admin';
@@ -66,16 +68,28 @@ export class AuthService {
     return this.http.post<any>(this.registerUrl, payload);
   }
 
+  // 👇 2. On supprime "res?.user" et on lit directement les propriétés de "res"
   private storeSession(res: AuthResponse, fallbackEmail?: string): void {
     if (res?.token) {
       localStorage.setItem(this.TOKEN_KEY, res.token);
       this._token.set(res.token);
     }
 
-    const user: AuthUser | null =
-      res?.user ??
-      this.decodeUserFromToken(res?.token) ??
-      (fallbackEmail ? { email: fallbackEmail } : null);
+    let user: AuthUser | null = null;
+
+    if (res && (res.email || res.role)) {
+      // Le backend a renvoyé les infos complètes !
+      user = {
+        id: res.id,
+        email: res.email,
+        name: res.name,
+        contactNumber: res.contactNumber,
+        role: res.role
+      };
+    } else {
+      // Fallback au cas où (ex: ancien backend, ou token uniquement)
+      user = this.decodeUserFromToken(res?.token) ?? (fallbackEmail ? { email: fallbackEmail } : null);
+    }
 
     if (user) {
       localStorage.setItem(this.USER_KEY, JSON.stringify(user));
@@ -89,7 +103,6 @@ export class AuthService {
     try {
       const payload = token.split('.')[1];
 
-      // base64url → base64 → UTF-8
       const base64 = payload.replace(/-/g, '+').replace(/_/g, '/');
       const json = decodeURIComponent(
         atob(base64)
@@ -100,12 +113,10 @@ export class AuthService {
 
       const decoded = JSON.parse(json);
 
-      // ✅ AJOUT : extraction du rôle (Spring Security le met souvent dans "role" ou "authorities")
       let userRole: string | undefined;
       if (decoded.role) {
         userRole = decoded.role;
       } else if (Array.isArray(decoded.authorities) && decoded.authorities.length > 0) {
-        // Spring Boot place souvent ça dans authorities: [{authority: "ROLE_ADMIN"}]
         userRole = decoded.authorities[0].authority || decoded.authorities[0];
       } else if (decoded.scope) {
         userRole = decoded.scope;
@@ -116,7 +127,7 @@ export class AuthService {
         email: decoded.email ?? decoded.sub ?? decoded.preferred_username,
         name: decoded.name ?? decoded.fullName,
         contactNumber: decoded.contactNumber ?? decoded.phone,
-        role: userRole // ✅ AJOUT
+        role: userRole
       };
     } catch (e) {
       console.warn('Impossible de décoder le token JWT', e);
@@ -137,9 +148,11 @@ export class AuthService {
   getToken(): string | null {
     return this._token();
   }
+  
   getUser(): AuthUser | null {
     return this._currentUser();
   }
+  
   isAuthenticated(): boolean {
     return !!this._token();
   }

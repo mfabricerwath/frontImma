@@ -1,55 +1,78 @@
 <div class="users-container">
-  <div class="header">
-    <h2>Liste des Utilisateurs</h2>
+  <div class="header-section">
+    <h1>Liste des Utilisateurs</h1>
+    <p class="subtitle">Gérez les accès et les statuts de vos utilisateurs.</p>
   </div>
 
-  <table mat-table [dataSource]="users" class="mat-elevation-z8 full-width">
-    
-    <!-- ID Column -->
-    <ng-container matColumnDef="id">
-      <th mat-header-cell *matHeaderCellDef> ID </th>
-      <td mat-cell *matCellDef="let user"> {{ user.id }} </td>
-    </ng-container>
+  <mat-card class="table-card">
+    @if (users().length > 0) {
+      <table mat-table [dataSource]="users()" class="modern-table">
+        <!-- Colonne ID -->
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef style="color: white;"> Id </th>
+          <td mat-cell *matCellDef="let user" class="text-muted"> {{ user.id }} </td>
+        </ng-container>
 
-    <!-- Name Column -->
-    <ng-container matColumnDef="name">
-      <th mat-header-cell *matHeaderCellDef> Nom </th>
-      <td mat-cell *matCellDef="let user"> {{ user.name }} </td>
-    </ng-container>
+        <!-- Colonne Nom -->
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef style="color: white;"> Nom </th>
+          <td mat-cell *matCellDef="let user"> 
+            <span class="user-name">{{ user.name }}</span> 
+          </td>
+        </ng-container>
 
-    <!-- Email Column -->
-    <ng-container matColumnDef="email">
-      <th mat-header-cell *matHeaderCellDef> Email </th>
-      <td mat-cell *matCellDef="let user"> {{ user.email }} </td>
-    </ng-container>
+        <!-- Colonne Email -->
+        <ng-container matColumnDef="email">
+          <th mat-header-cell *matHeaderCellDef style="color: white;"> Email </th>
+          <td mat-cell *matCellDef="let user"> {{ user.email }} </td>
+        </ng-container>
 
-    <!-- Contact Column -->
-    <ng-container matColumnDef="contactNumber">
-      <th mat-header-cell *matHeaderCellDef> Téléphone </th>
-      <td mat-cell *matCellDef="let user"> {{ user.contactNumber }} </td>
-    </ng-container>
+        <!-- Colonne Téléphone -->
+        <ng-container matColumnDef="contactNumber">
+          <th mat-header-cell *matHeaderCellDef style="color: white;"> Téléphone </th>
+          <td mat-cell *matCellDef="let user"> {{ user.contactNumber }} </td>
+        </ng-container>
 
-    <!-- Role Column -->
-    <ng-container matColumnDef="role">
-      <th mat-header-cell *matHeaderCellDef> Rôle </th>
-      <td mat-cell *matCellDef="let user"> 
-        <span class="badge" [class.admin]="user.role === 'admin'">
-          {{ user.role }}
-        </span>
-      </td>
-    </ng-container>
 
-    <!-- Status Column -->
-    <ng-container matColumnDef="status">
-      <th mat-header-cell *matHeaderCellDef> Statut </th>
-      <td mat-cell *matCellDef="let user"> 
-        <span class="status" [class.active]="user.status === 'true' || user.status === 'active'">
-          {{ user.status }}
-        </span>
-      </td>
-    </ng-container>
-
-    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-  </table>
+<!-- Colonne role -->
+<ng-container matColumnDef="role">
+  <th mat-header-cell *matHeaderCellDef style="color: white;"> Role </th>
+  <td mat-cell *matCellDef="let user"> 
+    <span class="badge" [ngClass]="user.role === 'admin' ? 'badge-admin' : 'badge-user'">
+      {{ user.role }}
+    </span>
+  </td>
+</ng-container>
+       <!-- Colonne Statut -->
+<ng-container matColumnDef="status">
+  <th mat-header-cell *matHeaderCellDef style="color: white;"> Statut </th>
+  <td mat-cell *matCellDef="let user">
+    <span class="status-indicator" [class.active]="user.status === 'true'">
+      <span class="dot"></span>
+      {{ user.status === 'true' ? 'Actif' : 'Inactif' }}
+    </span>
+  </td>
+</ng-container>
+<!-- Colonne Actions -->
+<!-- Colonne Actions -->
+<!-- Colonne Actions -->
+<ng-container matColumnDef="actions">
+  <th mat-header-cell *matHeaderCellDef style="color: white;"> Actions </th>
+  <td mat-cell *matCellDef="let user">
+    <!-- Le bouton qui ouvre la pop-up -->
+    <button mat-icon-button color="primary" (click)="openStatusDialog(user)" title="Changer le statut">
+      <mat-icon>published_with_changes</mat-icon> <!-- Icône sympa pour le changement de statut -->
+    </button>
+  </td>
+</ng-container>
+        <tr mat-header-row *matHeaderRowDef="displayedColumns" style="background-color: #3e3d3d;"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="hover-row"></tr>
+      </table>
+    } @else {
+      <div class="empty-state">
+        <mat-icon>group_off</mat-icon>
+        <p>Aucun utilisateur trouvé.</p>
+      </div>
+    }
+  </mat-card>
 </div>
