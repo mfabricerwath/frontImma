@@ -5,6 +5,7 @@ import { MatToolbarModule } from '@angular/material/toolbar'; // <-- AJOUTER
 import { MatIconModule } from '@angular/material/icon'; // <-- AJOUTER
 import { MatButtonModule } from '@angular/material/button'; // <-- AJOUTER
 import { AuthService } from '../core/services/auth.service';
+import { HttpClient } from '@angular/common/http';
 @Component({
   selector: 'app-layout',
   standalone: true,
@@ -21,7 +22,16 @@ import { AuthService } from '../core/services/auth.service';
 export class LayoutComponent {
   // ...
 
-public authService: AuthService = inject(AuthService);    // ✅
+public authService: AuthService = inject(AuthService);  
+ private http = inject(HttpClient);
+ngOnInit() {
+    console.log('=== TEST WHOAMI ===');
+    this.http.get('http://localhost:8083/api/whoami').subscribe({
+      next: (r) => console.log('WHOAMI =', r),
+      error: (e) => console.error('ERREUR =', e)
+    });
+  }
+
 logout() {
   this.authService.logout();
 }
